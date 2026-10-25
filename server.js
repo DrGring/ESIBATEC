@@ -5,7 +5,7 @@ const app = express();
 const PORT = 3000;
 
 app.get("/", (req, res) => {
-  res.send("Bienvenue sur ESIBATEC !");
+  res.send("TEST TEST  !");
 });
 
 app.listen(PORT, () => {
