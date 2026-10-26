@@ -1,13 +1,13 @@
 
 const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = 3000;
 
-app.get("/", (req, res) => {
-  res.send("TEST TEST  !");
-});
+// Servir les fichiers de la page d'accueil
+app.use(express.static(path.join(__dirname, "public")));
 
 app.listen(PORT, () => {
-  console.log(`ESIBATEC fonctionne sur http://localhost:${PORT}`);
+    console.log(`ESIBATEC fonctionne sur http://localhost:${PORT}`);
 });
