@@ -7,6 +7,7 @@ const MongoStore = require("connect-mongo").default;
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth.route");
+const documentRoutes = require("./routes/document.route");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -42,6 +43,7 @@ app.use(
 
 // Routes d'authentification
 app.use("/auth", authRoutes);
+app.use("/api/documents", documentRoutes);
 
 // Servir les fichiers publics
 app.use(express.static(path.join(__dirname, "public")));
