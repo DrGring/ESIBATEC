@@ -17,7 +17,8 @@ const stockage = multer.diskStorage({
     filename: (req, file, callback) => {
         const nomUnique = `${crypto.randomUUID()}.pdf`;
         callback(null, nomUnique);
-    }
+    },
+
 });
 
 const filtrePDF = (req, file, callback) => {

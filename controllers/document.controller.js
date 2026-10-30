@@ -27,7 +27,7 @@ async function supprimerFichier(chemin) {
         await fs.unlink(chemin);
     } catch (error) {
         if (error.code !== "ENOENT") {
-            console.error("Erreur de suppression du PDF :", error);
+            throw error;
         }
     }
 }
@@ -111,6 +111,8 @@ async function getDocument(req, res, next) {
 
 // Ajouter un mémoire
 async function createDocument(req, res, next) {
+    let fichierTemp = req.file?.path;
+
     try {
         if (!req.file) {
             return res.status(400).json({
@@ -119,8 +121,9 @@ async function createDocument(req, res, next) {
             });
         }
 
-        if (!(await verifierPDF(req.file.path))) {
-            await supprimerFichier(req.file.path);
+        if (!(await verifierPDF(fichierTemp))) {
+            await supprimerFichier(fichierTemp);
+            fichierTemp = null;
 
             return res.status(400).json({
                 success: false,
@@ -136,28 +139,40 @@ async function createDocument(req, res, next) {
             ajoutePar: req.session.user.id
         });
 
-        try {
-            await document.save();
-        } catch (error) {
-            await supprimerFichier(req.file.path);
-            throw error;
-        }
+        await document.save();
 
-        res.status(201).json({
+        // Le document est enregistré : le fichier doit être conservé.
+        fichierTemp = null;
+
+        return res.status(201).json({
             success: true,
             message: "Mémoire ajouté avec succès.",
             document: documentPublic(document)
-});
+        });
+
     } catch (error) {
+        if (fichierTemp) {
+            try {
+                await supprimerFichier(fichierTemp);
+            } catch (erreurSuppression) {
+                console.error("Erreur de nettoyage du PDF :", erreurSuppression);
+            }
+        }
+
         next(error);
     }
 }
 
 // Modifier un mémoire
 async function updateDocument(req, res, next) {
+    let nouveauFichier = req.file?.path;
+
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
-            if (req.file) await supprimerFichier(req.file.path);
+            if (nouveauFichier) {
+                await supprimerFichier(nouveauFichier);
+                nouveauFichier = null;
+            }
 
             return res.status(400).json({
                 success: false,
@@ -168,7 +183,10 @@ async function updateDocument(req, res, next) {
         const document = await Document.findById(req.params.id);
 
         if (!document) {
-            if (req.file) await supprimerFichier(req.file.path);
+            if (nouveauFichier) {
+                await supprimerFichier(nouveauFichier);
+                nouveauFichier = null;
+            }
 
             return res.status(404).json({
                 success: false,
@@ -176,8 +194,9 @@ async function updateDocument(req, res, next) {
             });
         }
 
-        if (req.file && !(await verifierPDF(req.file.path))) {
-            await supprimerFichier(req.file.path);
+        if (req.file && !(await verifierPDF(nouveauFichier))) {
+            await supprimerFichier(nouveauFichier);
+            nouveauFichier = null;
 
             return res.status(400).json({
                 success: false,
@@ -185,9 +204,7 @@ async function updateDocument(req, res, next) {
             });
         }
 
-        const anciennesDonnees = {
-            nomFichier: document.nomFichier
-        };
+        const ancienFichier = document.nomFichier;
 
         Object.assign(document, extraireMetadonnees(req.body));
 
@@ -197,30 +214,43 @@ async function updateDocument(req, res, next) {
             document.cheminFichier = req.file.filename;
         }
 
-        try {
-            await document.save();
-        } catch (error) {
-            if (req.file) await supprimerFichier(req.file.path);
-            throw error;
+        await document.save();
+
+        nouveauFichier = null;
+
+        let avertissement = null;
+
+        if (req.file && ancienFichier) {
+            try {
+                await supprimerFichier(obtenirCheminPDF(ancienFichier));
+            } catch (erreurSuppression) {
+                console.error("Ancien PDF non supprimé :", erreurSuppression);
+                avertissement = "L'ancien fichier PDF n'a pas pu être supprimé.";
+            }
         }
 
-        if (req.file) {
-            await supprimerFichier(
-                obtenirCheminPDF(anciennesDonnees.nomFichier)
-            );
-        }
-
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Mémoire modifié avec succès.",
+            ...(avertissement && { avertissement }),
             document: documentPublic(document)
-});
+        });
+
     } catch (error) {
+        if (nouveauFichier) {
+            try {
+                await supprimerFichier(nouveauFichier);
+            } catch (erreurSuppression) {
+                console.error("Erreur de nettoyage du nouveau PDF :", erreurSuppression);
+            }
+        }
+
         next(error);
     }
 }
 
 // Supprimer un mémoire
+
 async function deleteDocument(req, res, next) {
     try {
         if (!mongoose.isValidObjectId(req.params.id)) {
@@ -230,7 +260,7 @@ async function deleteDocument(req, res, next) {
             });
         }
 
-        const document = await Document.findByIdAndDelete(req.params.id);
+        const document = await Document.findById(req.params.id);
 
         if (!document) {
             return res.status(404).json({
@@ -239,14 +269,26 @@ async function deleteDocument(req, res, next) {
             });
         }
 
-        await supprimerFichier(
-            obtenirCheminPDF(document.nomFichier)
-        );
+        // Supprimer d'abord l'enregistrement MongoDB.
+        await Document.findByIdAndDelete(req.params.id);
 
-        res.status(200).json({
+        // Nettoyer ensuite le fichier physique.
+        try {
+            await supprimerFichier(obtenirCheminPDF(document.nomFichier));
+        } catch (erreurSuppression) {
+            console.error("PDF orphelin à nettoyer :", erreurSuppression);
+
+            return res.status(200).json({
+                success: true,
+                message: "Mémoire supprimé, mais le fichier PDF nécessite un nettoyage."
+            });
+        }
+
+        return res.status(200).json({
             success: true,
-            message: "Mémoire supprimé avec succès."
+            message: "Mémoire et fichier PDF supprimés avec succès."
         });
+
     } catch (error) {
         next(error);
     }
@@ -277,6 +319,7 @@ async function viewPDF(req, res, next) {
         res.setHeader("X-Content-Type-Options", "nosniff");
         res.setHeader("Content-Disposition", "inline");
 
+        res.set("Cache-Control", "private, no-store");
         res.sendFile(chemin);
     } catch (error) {
         next(error);
@@ -304,6 +347,7 @@ async function downloadPDF(req, res, next) {
 
         const chemin = obtenirCheminPDF(document.nomFichier);
 
+        res.set("Cache-Control", "private, no-store");
         res.download(chemin, document.nomFichierOriginal);
     } catch (error) {
         next(error);
