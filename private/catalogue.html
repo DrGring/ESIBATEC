@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Catalogue documentaire ESIBATEC.">
+    <title>Catalogue — ESIBATEC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="/" class="logo">
+                <span class="logo-icon">E</span>
+                <span>ESIBA<span class="logo-accent">TEC</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/catalogue" class="active">Catalogue</a>
+            </div>
+
+            <button id="logout-button" class="nav-button">
+                Déconnexion
+            </button>
+        </nav>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+            <span class="section-label">ESPACE DOCUMENTAIRE</span>
+            <h1>Catalogue des ressources</h1>
+            <p>Retrouvez les mémoires et documents disponibles dans ESIBATEC.</p>
+
+            <div id="documents-container" class="catalogue-grid">
+                <p>Chargement des documents...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/catalogue.js" defer></script>
+</body>
+</html>

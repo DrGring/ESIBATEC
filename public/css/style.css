@@ -707,3 +707,140 @@ a {
         gap: 12px;
     }
 }
+
+/* ==========================
+   CONNEXION
+========================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #f5faf6, #edf6ef);
+}
+
+.auth-container {
+    width: min(450px, 100%);
+}
+
+.auth-container > .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.auth-card {
+    padding: 38px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+    margin-top: 12px;
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-card > p {
+    margin: 12px 0 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-card label {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--green);
+}
+
+.auth-card button {
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-card button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.form-message {
+    min-height: 20px;
+    font-size: 12px;
+}
+
+.form-message.error {
+    color: #c0392b;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* ==========================
+   CATALOGUE CONNECTÉ
+========================== */
+
+#documents-container {
+    margin-top: 35px;
+}
+
+#documents-container .resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+#documents-container .resource-card h2 {
+    font-size: 20px;
+}
+
+#documents-container .resource-card p {
+    min-height: 0;
+    margin: 0;
+}
+
+#documents-container .card-link {
+    margin-top: 8px;
+}
+
+#logout-button {
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+}

@@ -45,7 +45,7 @@ function extraireMetadonnees(body) {
         auteur: body.auteur,
         filiere: body.filiere,
         cycle: body.cycle,
-        type: "Mémoire",
+        type: body.type || "Mémoire",
         anneeRealisation: body.anneeRealisation
             ? Number(body.anneeRealisation)
             : null,
@@ -67,7 +67,21 @@ function documentPublic(document) {
 // Consulter tous les mémoires
 async function getDocuments(req, res, next) {
     try {
-        const documents = await Document.find()
+        const typesAutorises = ["Mémoire", "Livre", "Document"];
+        const filtre = {};
+
+        if (req.query.type) {
+            if (!typesAutorises.includes(req.query.type)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Catégorie invalide."
+                });
+            }
+
+            filtre.type = req.query.type;
+        }
+
+        const documents = await Document.find(filtre)
             .select("-cheminFichier -nomFichier")
             .sort({ dateMiseEnLigne: -1 });
 

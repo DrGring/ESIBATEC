@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Connexion à la bibliothèque numérique ESIBATEC.">
+    <title>Connexion — ESIBATEC</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/login.js" defer></script>
+</head>
+<body class="auth-page">
+    <main class="auth-container">
+        <a href="/" class="logo">
+            <span class="logo-icon">E</span>
+            <span>ESIBA<span class="logo-accent">TEC</span></span>
+        </a>
+
+        <section class="auth-card">
+            <span class="section-label">ESPACE MEMBRE</span>
+            <h1>Bienvenue sur ESIBATEC</h1>
+            <p>Connectez-vous pour accéder au catalogue documentaire.</p>
+
+            <form id="login-form">
+                <label for="email">Adresse e-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="exemple@email.com"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Mot de passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Votre mot de passe"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <p id="login-message" class="form-message" role="alert"></p>
+
+                <button type="submit" id="login-button">
+                    Se connecter
+                </button>
+            </form>
+
+            <a href="/" class="back-link">← Retour à l'accueil</a>
+        </section>
+    </main>
+</body>
+</html>

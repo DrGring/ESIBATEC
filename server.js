@@ -45,6 +45,19 @@ app.use(
 app.use("/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
 
+
+
+// Page catalogue : accessible uniquement aux utilisateurs connectés
+app.get("/catalogue", (req, res) => {
+    if (!req.session || !req.session.user) {
+        return res.redirect("/login.html?next=%2Fcatalogue");
+    }
+
+    return res.sendFile(path.join(__dirname, "private", "catalogue.html"));
+});
+
+
+
 // Servir les fichiers publics
 app.use(express.static(path.join(__dirname, "public")));
 
