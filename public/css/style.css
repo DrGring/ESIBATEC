@@ -844,3 +844,657 @@ a {
         padding: 25px;
     }
 }
+
+/* ==========================
+   AUTHENTIFICATION — ONGLETS
+========================== */
+
+.auth-card .auth-intro {
+    margin: 12px 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 23px;
+    background: #f0f5f1;
+    border-radius: 10px;
+}
+
+.auth-tabs .auth-tab {
+    margin: 0;
+    padding: 11px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-tabs .auth-tab.active {
+    background: var(--white);
+    color: var(--green);
+    box-shadow: 0 2px 8px rgba(24, 55, 37, 0.08);
+}
+
+.auth-card [hidden],
+.auth-loading[hidden] {
+    display: none !important;
+}
+
+.auth-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+}
+
+.auth-card select:focus {
+    border-color: var(--green);
+}
+
+.auth-submit {
+    width: 100%;
+}
+
+/* ==========================
+   ÉCRAN DE CHARGEMENT
+========================== */
+
+.auth-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(13, 35, 22, 0.55);
+    backdrop-filter: blur(5px);
+    animation: loadingFadeIn 0.25s ease;
+}
+
+.loading-card {
+    width: min(360px, 100%);
+    padding: 35px 28px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    animation: loadingAppear 0.35s ease;
+}
+
+.loading-spinner {
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 22px;
+    border: 4px solid var(--green-light);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: loadingSpin 0.8s linear infinite;
+}
+
+.loading-card h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.loading-card p {
+    min-height: 45px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    animation: quoteFade 0.4s ease;
+}
+
+.loading-brand {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loadingFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes loadingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes quoteFade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .loading-card {
+        padding: 30px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation-duration: 2s;
+    }
+
+    .auth-loading,
+    .loading-card,
+    .loading-card p {
+        animation: none;
+    }
+}
+
+/* ==========================
+   ESPACE PERSONNEL ESIBATEC
+========================== */
+
+.personal-hero {
+    padding: 65px 0;
+    background: linear-gradient(135deg, #f0f8f2, #e5f2e8);
+}
+
+.personal-hero h1 {
+    margin-top: 17px;
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: -1.5px;
+}
+
+.personal-hero h1 span {
+    color: var(--green);
+}
+
+.personal-hero p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.personal-welcome {
+    margin-top: 22px;
+    color: var(--green-dark);
+    font-size: 13px;
+}
+
+.personal-catalogue {
+    background: var(--white);
+}
+
+/* Catégories */
+
+.document-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.category-filter {
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.category-filter:hover,
+.category-filter.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+/* Recherche */
+
+.personal-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 750px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.personal-search .search-icon {
+    padding: 0;
+    font-size: 25px;
+}
+
+.personal-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.personal-search button {
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.catalogue-information {
+    margin: 24px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Cartes des ressources */
+
+.personal-resource-card {
+    gap: 9px;
+}
+
+.personal-resource-card .resource-icon {
+    margin-bottom: 5px;
+}
+
+.personal-resource-card .resource-tag {
+    margin-bottom: 3px;
+}
+
+.personal-resource-card h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.personal-resource-card p {
+    min-height: 0;
+    margin: 0;
+}
+
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.document-actions .card-link {
+    margin-top: 5px;
+}
+
+.empty-catalogue {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--background);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .personal-hero {
+        padding: 45px 0;
+    }
+
+    .document-categories {
+        gap: 7px;
+    }
+
+    .category-filter {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .personal-search {
+        gap: 8px;
+        padding: 7px 10px;
+    }
+
+    .personal-search input {
+        font-size: 11px;
+    }
+
+    .personal-search button {
+        font-size: 10px;
+    }
+
+    .document-actions {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   ESPACE ADMINISTRATEUR ESIBATEC
+========================================= */
+
+.admin-page {
+    background: #f7faf8;
+    color: #202b24;
+}
+
+.admin-heading {
+    margin-bottom: 35px;
+}
+
+.admin-heading h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 15px 0;
+}
+
+.admin-heading p {
+    color: #718078;
+}
+
+/* Statistiques */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-stat-card span {
+    color: #718078;
+    font-size: 14px;
+}
+
+.admin-stat-card strong {
+    color: #167b50;
+    font-size: 30px;
+}
+
+/* Panneaux */
+
+.admin-panel {
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-section-heading h2 {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+/* Formulaire */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.admin-form-grid .form-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.admin-form-grid input,
+.admin-form-grid select,
+.admin-form-grid textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    background: #fbfdfb;
+    color: #202b24;
+    font: inherit;
+    outline: none;
+}
+
+.admin-form-grid input:focus,
+.admin-form-grid select:focus,
+.admin-form-grid textarea:focus {
+    border-color: #167b50;
+    box-shadow: 0 0 0 3px rgba(22, 123, 80, 0.09);
+}
+
+.admin-form-grid textarea {
+    resize: vertical;
+}
+
+.admin-form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-form-grid small {
+    color: #718078;
+    line-height: 1.5;
+}
+
+.admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-form-actions button {
+    cursor: pointer;
+}
+
+.admin-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Recherche */
+
+.admin-search {
+    margin-bottom: 22px;
+}
+
+.admin-search input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dce6df;
+    border-radius: 10px;
+    background: #fbfdfb;
+    font: inherit;
+    outline: none;
+}
+
+.admin-search input:focus {
+    border-color: #167b50;
+}
+
+/* Liste des documents */
+
+.admin-document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-document-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #e3ebe5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.admin-document-info {
+    min-width: 0;
+}
+
+.admin-document-info h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.admin-document-info p {
+    color: #718078;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.admin-document-type {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+    background: #eaf5ee;
+    color: #167b50;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-action-link,
+.admin-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border: 1px solid #dce6df;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #167b50;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-action-link:hover,
+.admin-action-button.edit:hover {
+    background: #eaf5ee;
+}
+
+.admin-action-button.delete {
+    color: #c0392b;
+    border-color: #f0d7d3;
+}
+
+.admin-action-button.delete:hover {
+    background: #fff0ee;
+}
+
+.admin-empty {
+    padding: 35px 20px;
+    border: 1px dashed #dce6df;
+    border-radius: 12px;
+    text-align: center;
+    color: #718078;
+    background: #f8fbf9;
+}
+
+/* Messages */
+
+.admin-page .form-message {
+    margin-top: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-document-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-panel {
+        padding: 20px 15px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-grid .full-width {
+        grid-column: auto;
+    }
+
+    .admin-stats {
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 16px;
+    }
+
+    .admin-stat-card strong {
+        font-size: 24px;
+    }
+
+    .admin-document-actions {
+        width: 100%;
+    }
+}

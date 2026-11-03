@@ -1,43 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Catalogue documentaire ESIBATEC.">
-    <title>Catalogue — ESIBATEC</title>
+    <meta name="description" content="Espace personnel documentaire ESIBATEC.">
+    <title>Mon espace — ESIBATEC</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+
+<body class="personal-space">
+
     <header class="header">
         <nav class="navbar container">
+
             <a href="/" class="logo">
                 <span class="logo-icon">E</span>
                 <span>ESIBA<span class="logo-accent">TEC</span></span>
             </a>
 
             <div class="nav-links">
-                <a href="/">Accueil</a>
-                <a href="/catalogue" class="active">Catalogue</a>
+                <a href="/" >Accueil</a>
+                <a href="/catalogue" class="active">Mon espace</a>
             </div>
 
             <button id="logout-button" class="nav-button">
                 Déconnexion
             </button>
+
         </nav>
     </header>
 
-    <main class="section-padding">
-        <div class="container">
-            <span class="section-label">ESPACE DOCUMENTAIRE</span>
-            <h1>Catalogue des ressources</h1>
-            <p>Retrouvez les mémoires et documents disponibles dans ESIBATEC.</p>
+    <main>
 
-            <div id="documents-container" class="catalogue-grid">
-                <p>Chargement des documents...</p>
+        <!-- Présentation personnelle -->
+        <section class="personal-hero">
+            <div class="container">
+
+                <span class="section-label">MON ESPACE DOCUMENTAIRE</span>
+
+                <h1>
+                    Bienvenue,
+                    <span id="user-name">...</span>
+                </h1>
+
+                <p id="user-role">
+                    Chargement de votre espace personnel...
+                </p>
+
+                <div class="personal-welcome">
+                    Retrouvez ici les ressources mises à votre disposition
+                    par ESIBATEC.
+                </div>
+
             </div>
-        </div>
+        </section>
+
+        <!-- Catégories -->
+        <section class="personal-catalogue section-padding">
+            <div class="container">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">BIBLIOTHÈQUE NUMÉRIQUE</span>
+                        <h2>Explorer les ressources</h2>
+                        <p>Choisissez une catégorie pour consulter les ressources disponibles.</p>
+                    </div>
+                </div>
+
+                <div class="document-categories">
+
+                    <button class="category-filter active" data-type="Tous">
+                        Tous
+                    </button>
+
+                    <button class="category-filter" data-type="Mémoire">
+                        Mémoires
+                    </button>
+
+                    <button class="category-filter" data-type="Livre">
+                        Livres
+                    </button>
+
+                    <button class="category-filter" data-type="Document">
+                        Documents
+                    </button>
+
+                </div>
+
+                <!-- Recherche -->
+                <div class="personal-search">
+
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="search"
+                        id="document-search"
+                        placeholder="Rechercher un titre, un auteur, une filière..."
+                        aria-label="Rechercher dans les ressources"
+                    >
+
+                    <button id="clear-search" type="button">
+                        Effacer
+                    </button>
+
+                </div>
+
+                <div class="catalogue-information">
+                    <p id="documents-count">Chargement des ressources...</p>
+                </div>
+
+                <!-- Documents -->
+                <div id="documents-container" class="catalogue-grid">
+
+                    <p>Chargement des documents...</p>
+
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="/" class="logo footer-logo">
+                <span class="logo-icon">E</span>
+                <span>ESIBA<span class="logo-accent">TEC</span></span>
+            </a>
+
+            <p>Votre bibliothèque numérique universitaire.</p>
+        </div>
+    </footer>
+
     <script src="/js/catalogue.js" defer></script>
+
 </body>
 </html>

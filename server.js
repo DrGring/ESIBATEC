@@ -9,6 +9,11 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth.route");
 const documentRoutes = require("./routes/document.route");
 
+const {
+    requireAuth,
+    requireRole
+} = require("./middlewares/auth.middleware");
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -41,24 +46,59 @@ app.use(
     })
 );
 
-// Routes d'authentification
+// Routes d'authentification et de gestion des documents
 app.use("/auth", authRoutes);
 app.use("/api/documents", documentRoutes);
 
-
-
-// Page catalogue : accessible uniquement aux utilisateurs connectés
-app.get("/catalogue", (req, res) => {
-    if (!req.session || !req.session.user) {
-        return res.redirect("/login.html?next=%2Fcatalogue");
-    }
-
-    return res.sendFile(path.join(__dirname, "private", "catalogue.html"));
+// Informations de l'utilisateur connecté
+app.get("/auth/me", requireAuth, (req, res) => {
+    res.status(200).json({
+        success: true,
+        user: req.session.user
+    });
 });
 
+// Espace étudiant
+app.get(
+    "/espace-etudiant",
+    requireRole("etudiant"),
+    (req, res) => {
+        res.sendFile(
+            path.join(__dirname, "private", "catalogue.html")
+        );
+    }
+);
 
+// Espace enseignant
+app.get(
+    "/espace-enseignant",
+    requireRole("enseignant"),
+    (req, res) => {
+        res.sendFile(
+            path.join(__dirname, "private", "catalogue.html")
+        );
+    }
+);
 
-// Servir les fichiers publics
+// Espace administrateur
+app.get(
+    "/administration",
+    requireRole("admin"),
+    (req, res) => {
+        res.sendFile(
+            path.join(__dirname, "private", "administration.html")
+        );
+    }
+);
+
+// Catalogue : réservé aux utilisateurs connectés
+app.get("/catalogue", requireAuth, (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "private", "catalogue.html")
+    );
+});
+
+// Servir les fichiers publics (CSS, JavaScript, images...)
 app.use(express.static(path.join(__dirname, "public")));
 
 // Gestionnaire d'erreurs
@@ -85,49 +125,9 @@ async function startServer() {
 }
 
 startServer().catch((error) => {
-    console.error("Impossible de démarrer ESIBATEC :", error.message);
+    console.error(
+        "Impossible de démarrer ESIBATEC :",
+        error.message
+    );
     process.exit(1);
 });
-
-
-/*
-const express = require("express");
-const path = require("path");
-
-const app = express();
-const PORT = 3000;
-
-// Servir les fichiers de la page d'accueil
-app.use(express.static(path.join(__dirname, "public")));
-
-app.listen(PORT, () => {
-    console.log(`ESIBATEC fonctionne sur http://localhost:${PORT}`);
-});
-
-require("dotenv").config();
-
-const express = require("express");
-const path = require("path");
-const connectDB = require("./config/db");
-
-const app = express();
-const PORT = process.env.PORT || 3000;
-
-// Lire les données envoyées par les formulaires
-app.use(express.urlencoded({ extended: true }));
-app.use(express.json());
-
-// Servir les fichiers publics (HTML, CSS, JavaScript, images)
-app.use(express.static(path.join(__dirname, "public")));
-
-// Démarrer le serveur après la connexion à MongoDB
-async function startServer() {
-    await connectDB();
-
-    app.listen(PORT, () => {
-        console.log(`ESIBATEC fonctionne sur http://localhost:${PORT}`);
-    });
-}
-
-startServer();
-*/

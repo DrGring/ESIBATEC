@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administration de la bibliothèque numérique ESIBATEC.">
+    <title>Administration — ESIBATEC</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head> 
+
+<body class="admin-page">
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="/" class="logo">
+                <span class="logo-icon">E</span>
+                <span>ESIBA<span class="logo-accent">TEC</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Accueil</a>
+                <a href="/administration" class="active">Administration</a>
+            </div>
+
+            <button id="logout-button" class="nav-button">
+                Déconnexion
+            </button>
+
+        </nav>
+    </header>
+
+    <main class="section-padding">
+        <div class="container">
+
+            <div class="admin-heading">
+                <span class="section-label">ESPACE ADMINISTRATEUR</span>
+
+                <h1>
+                    Tableau de bord
+                    <span class="logo-accent">ESIBATEC</span>
+                </h1>
+
+                <p id="admin-welcome">
+                    Bienvenue dans votre espace de gestion documentaire.
+                </p>
+            </div>
+
+            <!-- Statistiques -->
+            <section class="admin-stats">
+
+                <article class="admin-stat-card">
+                    <span>Total des ressources</span>
+                    <strong id="total-documents">0</strong>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Mémoires</span>
+                    <strong id="total-memoires">0</strong>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Livres</span>
+                    <strong id="total-livres">0</strong>
+                </article>
+
+                <article class="admin-stat-card">
+                    <span>Documents</span>
+                    <strong id="total-autres">0</strong>
+                </article>
+
+            </section>
+
+            <!-- Formulaire d'ajout et de modification -->
+            <section class="admin-panel" id="document-form-section">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="section-label">GESTION DOCUMENTAIRE</span>
+                        <h2 id="form-title">Ajouter une ressource</h2>
+                    </div>
+                </div>
+
+                <form id="document-form" enctype="multipart/form-data">
+
+                    <input type="hidden" id="document-id">
+
+                    <div class="admin-form-grid">
+
+                        <div class="form-group">
+                            <label for="titre">Titre *</label>
+                            <input
+                                type="text"
+                                id="titre"
+                                name="titre"
+                                placeholder="Titre du document"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="auteur">Auteur</label>
+                            <input
+                                type="text"
+                                id="auteur"
+                                name="auteur"
+                                placeholder="Nom de l'auteur"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Catégorie *</label>
+                            <select id="type" name="type" required>
+                                <option value="Mémoire">Mémoire</option>
+                                <option value="Livre">Livre</option>
+                                <option value="Document">Document</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cycle">Cycle *</label>
+                            <select id="cycle" name="cycle" required>
+                                <option value="Licence">Licence</option>
+                                <option value="Master">Master</option>
+                                <option value="Doctorat">Doctorat</option>
+                                <option value="Autre">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="filiere">Filière</label>
+                            <input
+                                type="text"
+                                id="filiere"
+                                name="filiere"
+                                placeholder="Ex : Génie logiciel"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="anneeRealisation">Année de réalisation</label>
+                            <input
+                                type="number"
+                                id="anneeRealisation"
+                                name="anneeRealisation"
+                                min="1900"
+                                max="2100"
+                                placeholder="Ex : 2025"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="directeur">Directeur de mémoire</label>
+                            <input
+                                type="text"
+                                id="directeur"
+                                name="directeur"
+                                placeholder="Nom du directeur"
+                            >
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">Description</label>
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="4"
+                                placeholder="Présentez brièvement le document..."
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="fichier">Fichier PDF *</label>
+                            <input
+                                type="file"
+                                id="fichier"
+                                name="fichier"
+                                accept=".pdf,application/pdf"
+                            >
+                            <small>
+                                PDF uniquement, maximum 20 Mo.
+                                Obligatoire pour un nouvel ajout.
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <div id="document-message" class="form-message"></div>
+
+                    <div class="admin-form-actions">
+
+                        <button
+                            type="submit"
+                            id="save-document-button"
+                            class="btn btn-primary"
+                        >
+                            Ajouter le document
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-edit-button"
+                            class="btn btn-secondary"
+                            hidden
+                        >
+                            Annuler
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Liste des documents -->
+            <section class="admin-panel">
+
+                <div class="admin-section-heading">
+                    <div>
+                        <span class="section-label">BIBLIOTHÈQUE</span>
+                        <h2>Documents enregistrés</h2>
+                    </div>
+                </div>
+
+                <div class="admin-search">
+                    <input
+                        type="search"
+                        id="admin-search"
+                        placeholder="Rechercher un document..."
+                    >
+                </div>
+
+                <div id="admin-documents-container">
+                    <p>Chargement des documents...</p>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© ESIBATEC — Administration de la bibliothèque numérique.</p>
+        </div>
+    </footer>
+
+    <script src="/js/administration.js" defer></script>
+
+</body>
+</html>
