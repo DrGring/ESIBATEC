@@ -111,6 +111,50 @@ function redirigerApresConnexion(user) {
         return;
     }
 
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type");
+    const query = params.get("q");
+
+    const typesAutorises = ["Livre", "Mémoire", "Document"];
+
+    let destination;
+
+    if (user.role === "admin") {
+        destination = "/administration";
+    } else if (user.role === "etudiant") {
+        destination = "/espace-etudiant";
+    } else if (user.role === "enseignant") {
+        destination = "/espace-enseignant";
+    } else {
+        window.location.href = "/login.html";
+        return;
+    }
+
+    const destinationParams = new URLSearchParams();
+
+    if (typesAutorises.includes(type) && user.role !== "admin") {
+        destinationParams.set("type", type);
+    }
+
+    if (query && user.role !== "admin") {
+        destinationParams.set("q", query);
+    }
+
+    const queryString = destinationParams.toString();
+
+    if (queryString) {
+        destination += `?${queryString}`;
+    }
+
+    window.location.href = destination;
+}
+
+/*function redirigerApresConnexion(user) {
+    if (!user || !user.role) {
+        window.location.href = "/login.html";
+        return;
+    }
+
     // Administrateur
     if (user.role === "admin") {
         window.location.href = "/administration";
@@ -147,7 +191,7 @@ function redirigerApresConnexion(user) {
     }
 
     window.location.href = destination;
-}
+}*/
 
 // Connexion
 loginForm.addEventListener("submit", async (event) => {

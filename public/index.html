@@ -10,14 +10,54 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
+<!-- NOTIFICATION DE CONNEXION -->
+<div id="login-notification" class="login-notification" hidden>
+    <div class="login-notification-card">
+        <div class="notification-icon">🔒</div>
+
+        <h3>Connexion nécessaire</h3>
+
+        <p>
+            Pour consulter les résultats de votre recherche,
+            veuillez vous connecter.
+        </p>
+
+        <p>
+            Vous avez déjà un compte ?
+            <strong>Connectez-vous.</strong>
+            Sinon, créez gratuitement votre compte.
+        </p>
+
+        <div class="notification-timer">
+            Redirection automatique dans
+            <strong id="notification-countdown">4</strong> secondes...
+        </div>
+    </div>
+</div>
 <body>
 
     <header class="header">
-        <nav class="navbar container">
-            <a href="index.html" class="logo">
-                <span class="logo-icon">E</span>
-                <span>ESIBA<span class="logo-accent">TEC</span></span>
-            </a>
+    <nav class="navbar container">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">E</span>
+            <span>ESIBA<span class="logo-accent">TEC</span></span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
 
             <div class="nav-links">
                 <a href="#accueil" class="active">Accueil</a>
@@ -26,8 +66,13 @@
                 <a href="#apropos">À propos</a>
             </div>
 
-            <a href="#catalogue" class="nav-button">Explorer la bibliothèque</a>
-        </nav>
+            <a href="/login.html" class="nav-button">
+                Connexion / Inscription
+            </a>
+
+        </div>
+
+    </nav>
     </header>
 
     <main>

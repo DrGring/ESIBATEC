@@ -1498,3 +1498,195 @@ a {
         width: 100%;
     }
 }
+/* =========================================
+   MENU RESPONSIVE ESIBATEC
+========================================= */
+
+/* Bouton hamburger masqué sur ordinateur */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 5px;
+    background: var(--green);
+    transition: 0.25s ease;
+}
+
+/* Organisation du menu ordinateur */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+/* Tablettes et téléphones */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        position: relative;
+        flex-wrap: nowrap;
+        padding: 15px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+        flex-shrink: 0;
+        z-index: 12;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 22px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        z-index: 11;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-links {
+        order: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        overflow: visible;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .nav-menu .nav-button {
+        display: block;
+        width: 100%;
+        padding: 13px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+/* NOTIFICATION DE CONNEXION ESIBATEC */
+
+.login-notification[hidden] {
+    display: none !important;
+}
+
+.login-notification {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.45);
+    animation: notificationFadeIn 0.25s ease;
+}
+
+.login-notification-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+    text-align: center;
+    animation: notificationSlideIn 0.3s ease;
+}
+
+.notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #e8f5ed;
+    font-size: 25px;
+}
+
+.login-notification-card h3 {
+    margin-bottom: 12px;
+    color: var(--green);
+    font-size: 20px;
+}
+
+.login-notification-card p {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notification-timer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.notification-timer strong {
+    color: var(--green);
+}
+
+@keyframes notificationFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes notificationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -69,6 +69,11 @@ async function chargerDocuments() {
 
         const params = new URLSearchParams(window.location.search);
         const typeDemande = params.get("type");
+        const rechercheInitiale = params.get("q");
+
+        if (rechercheInitiale) {
+                searchInput.value = rechercheInitiale;
+        }
 
         if (typesAutorises.includes(typeDemande)) {
             categorieActive = typeDemande;

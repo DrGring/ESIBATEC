@@ -92,11 +92,75 @@ app.get(
 );
 
 // Catalogue : réservé aux utilisateurs connectés
-app.get("/catalogue", requireAuth, (req, res) => {
+app.get("/catalogue", (req, res) => {
+    const query = typeof req.query.q === "string"
+        ? req.query.q.trim().slice(0, 200)
+        : "";
+
+    const type = typeof req.query.type === "string"
+        ? req.query.type
+        : "";
+
+    // Visiteur non connecté : conserver sa recherche
+    if (!req.session || !req.session.user) {
+        const params = new URLSearchParams();
+
+        if (query) params.set("q", query);
+        if (["Livre", "Mémoire", "Document"].includes(type)) {
+            params.set("type", type);
+        }
+
+        const queryString = params.toString();
+
+        return res.redirect(
+            queryString
+                ? `/login.html?${queryString}`
+                : "/login.html"
+        );
+    }
+
+    const user = req.session.user;
+
+    // Orienter chaque utilisateur vers son espace
+    let destination;
+
+    if (user.role === "admin") {
+        destination = "/administration";
+    } else if (user.role === "etudiant") {
+        destination = "/espace-etudiant";
+    } else if (user.role === "enseignant") {
+        destination = "/espace-enseignant";
+    } else {
+        return res.status(403).send("Accès non autorisé.");
+    }
+
+    const params = new URLSearchParams();
+
+    if (query && user.role !== "admin") {
+        params.set("q", query);
+    }
+
+    if (
+        ["Livre", "Mémoire", "Document"].includes(type) &&
+        user.role !== "admin"
+    ) {
+        params.set("type", type);
+    }
+
+    const queryString = params.toString();
+
+    if (queryString) {
+        destination += `?${queryString}`;
+    }
+
+    return res.redirect(destination);
+});
+
+/*app.get("/catalogue", requireAuth, (req, res) => {
     res.sendFile(
         path.join(__dirname, "private", "catalogue.html")
     );
-});
+});*/
 
 // Servir les fichiers publics (CSS, JavaScript, images...)
 app.use(express.static(path.join(__dirname, "public")));
