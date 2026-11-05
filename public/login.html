@@ -4,146 +4,122 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Connexion et inscription à la bibliothèque numérique ESIBATEC.">
+    <meta name="theme-color" content="#075b3c">
     <title>Accès membre — ESIBATEC</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="css/style.css">
     <script src="/js/login.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelector("[data-open-register]")?.addEventListener("click", () => document.querySelector("#register-tab")?.click());
+            document.querySelector("[data-open-login]")?.addEventListener("click", () => document.querySelector("#login-tab")?.click());
+        });
+    </script>
 </head>
 <body class="auth-page">
+    <main class="auth-layout">
+        <section class="auth-brand" aria-label="Présentation d'ESIBATEC">
+            <div class="auth-brand-overlay"></div>
+            <a href="/" class="auth-brand-content">
+                <img src="/images/logo.jpeg" alt="Logo ESIBATEC" class="auth-brand-logo">
+                <span class="auth-brand-name">ESIBATEC</span>
+                <span class="auth-brand-subtitle">Bibliothèque Numérique</span>
+                <span class="auth-brand-divider"></span>
+                <p>Apprendre <span>•</span> Rechercher <span>•</span> Réussir</p>
+            </a>
+            <span class="auth-brand-caption">Le savoir se partage. L’avenir se construit.</span>
+        </section>
 
-    <main class="auth-container">
-        <a href="/" class="logo">
-            <span class="logo-icon">E</span>
-            <span>ESIBA<span class="logo-accent">TEC</span></span>
-        </a>
+        <section class="auth-side">
+            <div class="auth-card">
+                <div class="auth-heading">
+                    <span class="auth-heading-icon" aria-hidden="true">♙</span>
+                    <h1>Connexion</h1>
+                </div>
+                <p class="auth-intro">Accédez à votre espace personnel</p>
 
-        <section class="auth-card">
-            <span class="section-label">ESPACE MEMBRE</span>
-            <h1>Bienvenue sur ESIBATEC</h1>
-            <p class="auth-intro">
-                Accédez à votre espace et explorez les ressources documentaires.
-            </p>
+                <div class="auth-tabs" role="tablist" aria-label="Accès membre">
+                    <button type="button" class="auth-tab active" id="login-tab" role="tab"
+                        aria-selected="true" aria-controls="login-panel">Connexion</button>
+                    <button type="button" class="auth-tab" id="register-tab" role="tab"
+                        aria-selected="false" aria-controls="register-panel">Inscription</button>
+                </div>
 
-            <div class="auth-tabs" role="tablist" aria-label="Accès membre">
-                <button
-                    type="button"
-                    class="auth-tab active"
-                    id="login-tab"
-                    role="tab"
-                    aria-selected="true"
-                    aria-controls="login-panel"
-                >
-                    Connexion
-                </button>
+                <div id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+                    <form id="login-form">
+                        <label for="login-email">Adresse e-mail</label>
+                        <div class="auth-input-wrap">
+                            <span aria-hidden="true">✉</span>
+                            <input type="email" id="login-email" name="email"
+                                placeholder="Adresse e-mail" autocomplete="username" required>
+                        </div>
 
-                <button
-                    type="button"
-                    class="auth-tab"
-                    id="register-tab"
-                    role="tab"
-                    aria-selected="false"
-                    aria-controls="register-panel"
-                >
-                    Inscription
-                </button>
+                        <label for="login-password">Mot de passe</label>
+                        <div class="auth-input-wrap">
+                            <span aria-hidden="true">♙</span>
+                            <input type="password" id="login-password" name="password"
+                                placeholder="Mot de passe" autocomplete="current-password" required>
+                        </div>
+
+                        <p id="login-message" class="form-message" role="alert"></p>
+                        <button type="submit" id="login-button" class="auth-submit">Se connecter</button>
+                    </form>
+                    <p class="auth-switch-note">Pas encore de compte ?
+                        <button type="button" class="auth-inline-link" data-open-register>Créer un compte</button>
+                    </p>
+                </div>
+
+                <div id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
+                    <form id="register-form">
+                        <label for="register-name">Nom complet</label>
+                        <div class="auth-input-wrap">
+                            <span aria-hidden="true">♙</span>
+                            <input type="text" id="register-name" name="name"
+                                placeholder="Votre nom complet" minlength="2" maxlength="80"
+                                autocomplete="name" required>
+                        </div>
+
+                        <label for="register-email">Adresse e-mail</label>
+                        <div class="auth-input-wrap">
+                            <span aria-hidden="true">✉</span>
+                            <input type="email" id="register-email" name="email"
+                                placeholder="exemple@email.com" autocomplete="email" required>
+                        </div>
+
+                        <label for="register-role">Type de compte</label>
+                        <select id="register-role" name="role" required>
+                            <option value="etudiant">Étudiant</option>
+                            <option value="enseignant">Enseignant</option>
+                        </select>
+
+                        <label for="register-password">Mot de passe</label>
+                        <div class="auth-input-wrap">
+                            <span aria-hidden="true">♙</span>
+                            <input type="password" id="register-password" name="password"
+                                placeholder="8 caractères minimum" minlength="8"
+                                autocomplete="new-password" required>
+                        </div>
+
+                        <label for="confirm-password">Confirmer le mot de passe</label>
+                        <div class="auth-input-wrap">
+                            <span aria-hidden="true">♙</span>
+                            <input type="password" id="confirm-password" name="confirmPassword"
+                                placeholder="Répétez votre mot de passe" minlength="8"
+                                autocomplete="new-password" required>
+                        </div>
+
+                        <p id="register-message" class="form-message" role="alert"></p>
+                        <button type="submit" id="register-button" class="auth-submit">Créer mon compte</button>
+                    </form>
+                    <p class="auth-switch-note">Vous avez déjà un compte ?
+                        <button type="button" class="auth-inline-link" data-open-login>Se connecter</button>
+                    </p>
+                </div>
+
+                <a href="/" class="back-link">← Retour à l'accueil</a>
             </div>
-
-            <!-- FORMULAIRE DE CONNEXION -->
-            <div id="login-panel" role="tabpanel" aria-labelledby="login-tab">
-                <form id="login-form">
-                    <label for="login-email">Adresse e-mail</label>
-                    <input
-                        type="email"
-                        id="login-email"
-                        name="email"
-                        placeholder="exemple@email.com"
-                        autocomplete="username"
-                        required
-                    >
-
-                    <label for="login-password">Mot de passe</label>
-                    <input
-                        type="password"
-                        id="login-password"
-                        name="password"
-                        placeholder="Votre mot de passe"
-                        autocomplete="current-password"
-                        required
-                    >
-
-                    <p id="login-message" class="form-message" role="alert"></p>
-
-                    <button type="submit" id="login-button" class="auth-submit">
-                        Se connecter
-                    </button>
-                </form>
-            </div>
-
-            <!-- FORMULAIRE D'INSCRIPTION -->
-            <div id="register-panel" role="tabpanel" aria-labelledby="register-tab" hidden>
-                <form id="register-form">
-                    <label for="register-name">Nom complet</label>
-                    <input
-                        type="text"
-                        id="register-name"
-                        name="name"
-                        placeholder="Votre nom complet"
-                        minlength="2"
-                        maxlength="80"
-                        autocomplete="name"
-                        required
-                    >
-
-                    <label for="register-email">Adresse e-mail</label>
-                    <input
-                        type="email"
-                        id="register-email"
-                        name="email"
-                        placeholder="exemple@email.com"
-                        autocomplete="email"
-                        required
-                    >
-
-                    <label for="register-role">Type de compte</label>
-                    <select id="register-role" name="role" required>
-                        <option value="etudiant">Étudiant</option>
-                        <option value="enseignant">Enseignant</option>
-                    </select>
-
-                    <label for="register-password">Mot de passe</label>
-                    <input
-                        type="password"
-                        id="register-password"
-                        name="password"
-                        placeholder="8 caractères minimum"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                    <label for="confirm-password">Confirmer le mot de passe</label>
-                    <input
-                        type="password"
-                        id="confirm-password"
-                        name="confirmPassword"
-                        placeholder="Répétez votre mot de passe"
-                        minlength="8"
-                        autocomplete="new-password"
-                        required
-                    >
-
-                    <p id="register-message" class="form-message" role="alert"></p>
-
-                    <button type="submit" id="register-button" class="auth-submit">
-                        Créer mon compte
-                    </button>
-                </form>
-            </div>
-
-            <a href="/" class="back-link">← Retour à l'accueil</a>
         </section>
     </main>
 
-    <!-- ÉCRAN DE CHARGEMENT -->
     <div id="auth-loading" class="auth-loading" aria-hidden="true" hidden>
         <div class="loading-card">
             <div class="loading-spinner"></div>
@@ -152,6 +128,5 @@
             <span class="loading-brand">ESIBATEC</span>
         </div>
     </div>
-
 </body>
 </html>
