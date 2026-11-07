@@ -134,6 +134,69 @@ function creerElement(tag, className, contenu) {
     return element;
 }
 
+
+/* =====================================
+   LECTEUR PDF INTÉGRÉ
+===================================== */
+
+const pdfViewerModal = document.querySelector("#pdf-viewer-modal");
+const pdfViewerFrame = document.querySelector("#pdf-viewer-frame");
+const pdfViewerTitle = document.querySelector("#pdf-viewer-title");
+const closePdfViewer = document.querySelector("#close-pdf-viewer");
+
+const pdfZoomIn = document.querySelector("#pdf-zoom-in");
+const pdfZoomOut = document.querySelector("#pdf-zoom-out");
+const pdfZoomLevel = document.querySelector("#pdf-zoom-level");
+
+let zoomPDF = 100;
+
+function ouvrirLecteurPDF(ressource) {
+    const id = encodeURIComponent(ressource._id);
+
+    pdfViewerTitle.textContent =
+        ressource.titre || "Lecture du mémoire";
+
+    pdfViewerFrame.src = `/api/documents/${id}/pdf`;
+
+    zoomPDF = 100;
+    pdfZoomLevel.textContent = `${zoomPDF} %`;
+
+    pdfViewerModal.hidden = false;
+    document.body.style.overflow = "hidden";
+}
+
+function fermerLecteurPDF() {
+    pdfViewerModal.hidden = true;
+    pdfViewerFrame.src = "about:blank";
+    document.body.style.overflow = "";
+}
+
+closePdfViewer.addEventListener("click", fermerLecteurPDF);
+
+pdfViewerModal.addEventListener("click", event => {
+    if (event.target === pdfViewerModal) {
+        fermerLecteurPDF();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !pdfViewerModal.hidden) {
+        fermerLecteurPDF();
+    }
+});
+
+// Commandes de zoom
+pdfZoomIn.addEventListener("click", () => {
+    zoomPDF = Math.min(zoomPDF + 10, 200);
+    pdfZoomLevel.textContent = `${zoomPDF} %`;
+});
+
+pdfZoomOut.addEventListener("click", () => {
+    zoomPDF = Math.max(zoomPDF - 10, 50);
+    pdfZoomLevel.textContent = `${zoomPDF} %`;
+});
+
+
 // Afficher la liste des documents
 
 function afficherDocuments() {
@@ -207,12 +270,14 @@ function afficherDocuments() {
         const actions = document.createElement("div");
         actions.className = "admin-document-actions";
 
-        const consulter = document.createElement("a");
-        consulter.href = `/api/documents/${encodeURIComponent(ressource._id)}/pdf`;
-        consulter.target = "_blank";
-        consulter.rel = "noopener noreferrer";
-        consulter.className = "admin-action-link";
+        const consulter = document.createElement("button");
+        consulter.type = "button";
+        consulter.className = "admin-action-button";
         consulter.textContent = "Consulter PDF";
+
+        consulter.addEventListener("click", () => {
+            ouvrirLecteurPDF(ressource);
+        });
 
         const telecharger = document.createElement("a");
         telecharger.href = `/api/documents/${encodeURIComponent(ressource._id)}/download`;
@@ -462,3 +527,63 @@ async function initialiserAdministration() {
 }
 
 initialiserAdministration();
+
+/* =========================================
+   MENU HAMBURGER — ADMINISTRATION
+========================================= */
+
+const adminMenuToggle = document.querySelector("#admin-menu-toggle");
+const adminSidebar = document.querySelector("#admin-sidebar");
+const adminSidebarOverlay = document.querySelector("#admin-sidebar-overlay");
+
+function ouvrirMenuAdmin() {
+    adminSidebar.classList.add("admin-sidebar-open");
+    adminSidebarOverlay.classList.add("active");
+    document.body.classList.add("admin-menu-open");
+
+    adminMenuToggle.setAttribute("aria-expanded", "true");
+    adminMenuToggle.setAttribute("aria-label", "Fermer le menu");
+}
+
+function fermerMenuAdmin() {
+    adminSidebar.classList.remove("admin-sidebar-open");
+    adminSidebarOverlay.classList.remove("active");
+    document.body.classList.remove("admin-menu-open");
+
+    adminMenuToggle.setAttribute("aria-expanded", "false");
+    adminMenuToggle.setAttribute("aria-label", "Ouvrir le menu");
+}
+
+if (adminMenuToggle && adminSidebar && adminSidebarOverlay) {
+
+    adminMenuToggle.addEventListener("click", () => {
+        const menuOuvert = adminSidebar.classList.contains("admin-sidebar-open");
+
+        if (menuOuvert) {
+            fermerMenuAdmin();
+        } else {
+            ouvrirMenuAdmin();
+        }
+    });
+
+    adminSidebarOverlay.addEventListener("click", fermerMenuAdmin);
+
+    // Fermer avec la touche Échap
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            fermerMenuAdmin();
+        }
+    });
+
+    // Fermer après avoir sélectionné une rubrique
+    adminSidebar.querySelectorAll("a").forEach((lien) => {
+        lien.addEventListener("click", fermerMenuAdmin);
+    });
+
+    // Réinitialiser le menu lorsqu'on repasse sur grand écran
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 1024) {
+            fermerMenuAdmin();
+        }
+    });
+}

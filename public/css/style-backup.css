@@ -1,0 +1,2584 @@
+
+/* ==========================
+   ESIBATEC — DESIGN GLOBAL
+========================== */
+
+:root {
+    --green: #18794e;
+    --green-dark: #105b3a;
+    --green-light: #e8f4ed;
+    --text: #202923;
+    --muted: #6d776f;
+    --background: #f8faf8;
+    --white: #ffffff;
+    --border: #e4eae5;
+    --radius: 18px;
+    --shadow: 0 12px 35px rgba(24, 55, 37, 0.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--background);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1120px, 90%);
+    margin: 0 auto;
+}
+
+.section-padding {
+    padding: 95px 0;
+}
+
+/* ==========================
+   NAVIGATION
+========================== */
+
+.header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: var(--white);
+    border-radius: 12px 12px 12px 4px;
+    font-size: 23px;
+}
+
+.logo-accent {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--green);
+}
+
+.nav-button {
+    background: var(--green);
+    color: var(--white);
+    padding: 12px 17px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+.nav-button:hover,
+.search-form button:hover {
+    background: var(--green-dark);
+}
+
+/* ==========================
+   ACCUEIL / HERO
+========================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(104, 180, 130, 0.16),
+            transparent 28%
+        ),
+        linear-gradient(135deg, #f5faf6, #edf6ef);
+    padding: 100px 0 75px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow,
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38a56b;
+}
+
+.hero h1 {
+    max-width: 760px;
+    margin: 25px 0 20px;
+    font-size: clamp(43px, 6.2vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3.5px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero-description {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+/* Barre de recherche */
+
+.search-form {
+    max-width: 720px;
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 8px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+}
+
+.search-icon {
+    padding-left: 10px;
+    color: var(--green);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 12px 0;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.search-form input::placeholder {
+    color: #929b94;
+}
+
+.search-form button {
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: var(--white);
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease;
+}
+
+/* Chiffres de présentation */
+
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 45px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.stat strong {
+    font-size: 22px;
+    color: var(--text);
+}
+
+.stat span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.stat-divider {
+    height: 37px;
+    width: 1px;
+    background: #d8e5da;
+}
+
+.hero-decoration {
+    position: absolute;
+    border: 1px solid rgba(24, 121, 78, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.decoration-one {
+    width: 340px;
+    height: 340px;
+    right: -100px;
+    top: 50px;
+}
+
+.decoration-two {
+    width: 230px;
+    height: 230px;
+    right: -45px;
+    top: 105px;
+}
+
+/* ==========================
+   TITRES DE SECTION
+========================== */
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 42px;
+}
+
+.section-heading h2,
+.categories h2,
+.about h2 {
+    margin-top: 13px;
+    font-size: clamp(28px, 4vw, 39px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.section-heading p,
+.about p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.text-link {
+    flex-shrink: 0;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.text-link span,
+.card-link span,
+.category-button span {
+    margin-left: 5px;
+}
+
+/* ==========================
+   CARTES DU CATALOGUE
+========================== */
+
+.catalogue {
+    background: var(--white);
+}
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.resource-card {
+    padding: 29px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #c6dfce;
+}
+
+.featured-card {
+    background: #f5faf6;
+    border-color: #d7e9dc;
+}
+
+.resource-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    font-size: 25px;
+    margin-bottom: 23px;
+}
+
+.icon-green {
+    color: var(--green);
+    background: var(--green-light);
+}
+
+.icon-dark {
+    color: var(--white);
+    background: var(--green);
+}
+
+.icon-light {
+    color: #6c7b70;
+    background: #eef1ee;
+}
+
+.resource-tag {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.resource-card h3 {
+    margin-top: 9px;
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+
+.resource-card p {
+    min-height: 78px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ==========================
+   SECTION MISSION
+========================== */
+
+.categories {
+    background: #f0f6f1;
+}
+
+.categories-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 70px;
+    row-gap: 25px;
+}
+
+.categories h2 {
+    font-size: clamp(32px, 4.5vw, 46px);
+}
+
+.categories-content > p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.category-button {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    padding: 13px 18px;
+    border-radius: 9px;
+    background: var(--green);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.category-button:hover {
+    background: var(--green-dark);
+}
+
+/* ==========================
+   À PROPOS
+========================== */
+
+.about {
+    background: var(--white);
+}
+
+.about-content {
+    max-width: 750px;
+    text-align: center;
+}
+
+.about h2 {
+    margin-top: 18px;
+}
+
+.about p {
+    max-width: 610px;
+    margin: 18px auto 0;
+    line-height: 1.9;
+}
+
+/* ==========================
+   PIED DE PAGE
+========================== */
+
+.footer {
+    background: #17251c;
+    color: var(--white);
+    padding: 28px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-logo .logo-accent {
+    color: #70c18d;
+}
+
+.footer-content p,
+.copyright {
+    color: #b8c5bb;
+    font-size: 11px;
+}
+
+/* ==========================
+   TABLETTES
+========================== */
+
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 18px 0;
+        row-gap: 17px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 24px;
+    }
+
+    .hero {
+        padding-top: 75px;
+    }
+
+    .catalogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resource-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .section-padding {
+        padding: 75px 0;
+    }
+}
+
+/* ==========================
+   TÉLÉPHONES
+========================== */
+
+@media (max-width: 600px) {
+    .container {
+        width: 90%;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .nav-button {
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .nav-links {
+        justify-content: flex-start;
+        gap: 20px;
+        overflow-x: auto;
+        padding-bottom: 3px;
+    }
+
+    .nav-links a {
+        white-space: nowrap;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 65px 0 55px;
+    }
+
+    .eyebrow,
+    .section-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 12vw, 60px);
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .search-form {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .search-form input {
+        font-size: 12px;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .hero-stats {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .stat {
+        flex: 1;
+    }
+
+    .stat strong {
+        font-size: 18px;
+    }
+
+    .stat span {
+        font-size: 10px;
+    }
+
+    .stat-divider {
+        margin-top: 5px;
+    }
+
+    .decoration-one {
+        right: -230px;
+    }
+
+    .decoration-two {
+        right: -200px;
+    }
+
+    .section-padding {
+        padding: 60px 0;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 17px;
+        margin-bottom: 28px;
+    }
+
+    .section-heading h2,
+    .categories h2,
+    .about h2 {
+        font-size: 30px;
+    }
+
+    .catalogue-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .resource-card:last-child {
+        grid-column: auto;
+    }
+
+    .resource-card {
+        padding: 24px;
+    }
+
+    .resource-card p {
+        min-height: 0;
+    }
+
+    .categories-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .categories-content > p {
+        font-size: 14px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
+
+/* ==========================
+   CONNEXION
+========================== */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 30px 15px;
+    background: linear-gradient(135deg, #f5faf6, #edf6ef);
+}
+
+.auth-container {
+    width: min(450px, 100%);
+}
+
+.auth-container > .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.auth-card {
+    padding: 38px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.auth-card h1 {
+    margin-top: 12px;
+    font-size: 28px;
+    line-height: 1.25;
+}
+
+.auth-card > p {
+    margin: 12px 0 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-card label {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: var(--green);
+}
+
+.auth-card button {
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-card button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.form-message {
+    min-height: 20px;
+    font-size: 12px;
+}
+
+.form-message.error {
+    color: #c0392b;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* ==========================
+   CATALOGUE CONNECTÉ
+========================== */
+
+#documents-container {
+    margin-top: 35px;
+}
+
+#documents-container .resource-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+#documents-container .resource-card h2 {
+    font-size: 20px;
+}
+
+#documents-container .resource-card p {
+    min-height: 0;
+    margin: 0;
+}
+
+#documents-container .card-link {
+    margin-top: 8px;
+}
+
+#logout-button {
+    border: none;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .auth-card {
+        padding: 25px;
+    }
+}
+
+/* ==========================
+   AUTHENTIFICATION — ONGLETS
+========================== */
+
+.auth-card .auth-intro {
+    margin: 12px 0 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    padding: 5px;
+    margin-bottom: 23px;
+    background: #f0f5f1;
+    border-radius: 10px;
+}
+
+.auth-tabs .auth-tab {
+    margin: 0;
+    padding: 11px;
+    background: transparent;
+    color: var(--muted);
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.auth-tabs .auth-tab.active {
+    background: var(--white);
+    color: var(--green);
+    box-shadow: 0 2px 8px rgba(24, 55, 37, 0.08);
+}
+
+.auth-card [hidden],
+.auth-loading[hidden] {
+    display: none !important;
+}
+
+.auth-card select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+}
+
+.auth-card select:focus {
+    border-color: var(--green);
+}
+
+.auth-submit {
+    width: 100%;
+}
+
+/* ==========================
+   ÉCRAN DE CHARGEMENT
+========================== */
+
+.auth-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(13, 35, 22, 0.55);
+    backdrop-filter: blur(5px);
+    animation: loadingFadeIn 0.25s ease;
+}
+
+.loading-card {
+    width: min(360px, 100%);
+    padding: 35px 28px;
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    animation: loadingAppear 0.35s ease;
+}
+
+.loading-spinner {
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 22px;
+    border: 4px solid var(--green-light);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: loadingSpin 0.8s linear infinite;
+}
+
+.loading-card h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.loading-card p {
+    min-height: 45px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    animation: quoteFade 0.4s ease;
+}
+
+.loading-brand {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+@keyframes loadingSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes loadingFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes loadingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes quoteFade {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+    .loading-card {
+        padding: 30px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loading-spinner {
+        animation-duration: 2s;
+    }
+
+    .auth-loading,
+    .loading-card,
+    .loading-card p {
+        animation: none;
+    }
+}
+
+/* ==========================
+   ESPACE PERSONNEL ESIBATEC
+========================== */
+
+.personal-hero {
+    padding: 65px 0;
+    background: linear-gradient(135deg, #f0f8f2, #e5f2e8);
+}
+
+.personal-hero h1 {
+    margin-top: 17px;
+    font-size: clamp(32px, 5vw, 48px);
+    letter-spacing: -1.5px;
+}
+
+.personal-hero h1 span {
+    color: var(--green);
+}
+
+.personal-hero p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.personal-welcome {
+    margin-top: 22px;
+    color: var(--green-dark);
+    font-size: 13px;
+}
+
+.personal-catalogue {
+    background: var(--white);
+}
+
+/* Catégories */
+
+.document-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.category-filter {
+    padding: 11px 20px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.category-filter:hover,
+.category-filter.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+/* Recherche */
+
+.personal-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 750px;
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--background);
+}
+
+.personal-search .search-icon {
+    padding: 0;
+    font-size: 25px;
+}
+
+.personal-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.personal-search button {
+    border: none;
+    background: transparent;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.catalogue-information {
+    margin: 24px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Cartes des ressources */
+
+.personal-resource-card {
+    gap: 9px;
+}
+
+.personal-resource-card .resource-icon {
+    margin-bottom: 5px;
+}
+
+.personal-resource-card .resource-tag {
+    margin-bottom: 3px;
+}
+
+.personal-resource-card h3 {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.personal-resource-card p {
+    min-height: 0;
+    margin: 0;
+}
+
+.document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 10px;
+}
+
+.document-actions .card-link {
+    margin-top: 5px;
+}
+
+.empty-catalogue {
+    grid-column: 1 / -1;
+    padding: 35px;
+    text-align: center;
+    color: var(--muted);
+    background: var(--background);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .personal-hero {
+        padding: 45px 0;
+    }
+
+    .document-categories {
+        gap: 7px;
+    }
+
+    .category-filter {
+        padding: 10px 14px;
+        font-size: 11px;
+    }
+
+    .personal-search {
+        gap: 8px;
+        padding: 7px 10px;
+    }
+
+    .personal-search input {
+        font-size: 11px;
+    }
+
+    .personal-search button {
+        font-size: 10px;
+    }
+
+    .document-actions {
+        gap: 12px;
+    }
+}
+
+
+/* =========================================
+   ESPACE ADMINISTRATEUR ESIBATEC
+========================================= */
+
+.admin-page {
+    background: #f7faf8;
+    color: #202b24;
+}
+
+.admin-heading {
+    margin-bottom: 35px;
+}
+
+.admin-heading h1 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 15px 0;
+}
+
+.admin-heading p {
+    color: #718078;
+}
+
+/* Statistiques */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.admin-stat-card {
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-stat-card span {
+    color: #718078;
+    font-size: 14px;
+}
+
+.admin-stat-card strong {
+    color: #167b50;
+    font-size: 30px;
+}
+
+/* Panneaux */
+
+.admin-panel {
+    background: #ffffff;
+    border: 1px solid #e3ebe5;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.admin-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.admin-section-heading h2 {
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+/* Formulaire */
+
+.admin-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.admin-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.admin-form-grid .form-group label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.admin-form-grid input,
+.admin-form-grid select,
+.admin-form-grid textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce6df;
+    border-radius: 9px;
+    background: #fbfdfb;
+    color: #202b24;
+    font: inherit;
+    outline: none;
+}
+
+.admin-form-grid input:focus,
+.admin-form-grid select:focus,
+.admin-form-grid textarea:focus {
+    border-color: #167b50;
+    box-shadow: 0 0 0 3px rgba(22, 123, 80, 0.09);
+}
+
+.admin-form-grid textarea {
+    resize: vertical;
+}
+
+.admin-form-grid .full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-form-grid small {
+    color: #718078;
+    line-height: 1.5;
+}
+
+.admin-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.admin-form-actions button {
+    cursor: pointer;
+}
+
+.admin-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Recherche */
+
+.admin-search {
+    margin-bottom: 22px;
+}
+
+.admin-search input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #dce6df;
+    border-radius: 10px;
+    background: #fbfdfb;
+    font: inherit;
+    outline: none;
+}
+
+.admin-search input:focus {
+    border-color: #167b50;
+}
+
+/* Liste des documents */
+
+.admin-document-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.admin-document-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid #e3ebe5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.admin-document-info {
+    min-width: 0;
+}
+
+.admin-document-info h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.admin-document-info p {
+    color: #718078;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.admin-document-type {
+    display: inline-block;
+    padding: 5px 10px;
+    margin-bottom: 8px;
+    border-radius: 20px;
+    background: #eaf5ee;
+    color: #167b50;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.admin-document-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.admin-action-link,
+.admin-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 12px;
+    border: 1px solid #dce6df;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #167b50;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-action-link:hover,
+.admin-action-button.edit:hover {
+    background: #eaf5ee;
+}
+
+.admin-action-button.delete {
+    color: #c0392b;
+    border-color: #f0d7d3;
+}
+
+.admin-action-button.delete:hover {
+    background: #fff0ee;
+}
+
+.admin-empty {
+    padding: 35px 20px;
+    border: 1px dashed #dce6df;
+    border-radius: 12px;
+    text-align: center;
+    color: #718078;
+    background: #f8fbf9;
+}
+
+/* Messages */
+
+.admin-page .form-message {
+    margin-top: 15px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .admin-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-document-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-panel {
+        padding: 20px 15px;
+    }
+
+    .admin-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form-grid .full-width {
+        grid-column: auto;
+    }
+
+    .admin-stats {
+        gap: 10px;
+    }
+
+    .admin-stat-card {
+        padding: 16px;
+    }
+
+    .admin-stat-card strong {
+        font-size: 24px;
+    }
+
+    .admin-document-actions {
+        width: 100%;
+    }
+}
+/* =========================================
+   MENU RESPONSIVE ESIBATEC
+========================================= */
+
+/* Bouton hamburger masqué sur ordinateur */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    padding: 9px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    margin: 5px 0;
+    border-radius: 5px;
+    background: var(--green);
+    transition: 0.25s ease;
+}
+
+/* Organisation du menu ordinateur */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+/* Tablettes et téléphones */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        position: relative;
+        flex-wrap: nowrap;
+        padding: 15px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+        flex-shrink: 0;
+        z-index: 12;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 22px;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        z-index: 11;
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-links {
+        order: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        overflow: visible;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px 5px;
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+    }
+
+    .nav-menu .nav-button {
+        display: block;
+        width: 100%;
+        padding: 13px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+}
+/* NOTIFICATION DE CONNEXION ESIBATEC */
+
+.login-notification[hidden] {
+    display: none !important;
+}
+
+.login-notification {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.45);
+    animation: notificationFadeIn 0.25s ease;
+}
+
+.login-notification-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16);
+    text-align: center;
+    animation: notificationSlideIn 0.3s ease;
+}
+
+.notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: #e8f5ed;
+    font-size: 25px;
+}
+
+.login-notification-card h3 {
+    margin-bottom: 12px;
+    color: var(--green);
+    font-size: 20px;
+}
+
+.login-notification-card p {
+    margin-bottom: 12px;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.notification-timer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.notification-timer strong {
+    color: var(--green);
+}
+
+@keyframes notificationFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes notificationSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/*   ESIBATEC — NOUVELLE IDENTITÉ VISUELLE DE L'ACCUEIL*/
+
+:root {
+    --esiba-green: #087443;
+    --esiba-green-dark: #00472d;
+    --esiba-green-light: #e8f4ec;
+    --esiba-yellow: #f4d51b;
+    --esiba-orange: #f59b19;
+    --esiba-text: #17231d;
+    --esiba-muted: #66736b;
+    --esiba-white: #ffffff;
+}
+
+/* BASE */
+
+body {
+    color: var(--esiba-text);
+    background: #fff;
+}
+
+.container {
+    width: min(1380px, 92%);
+}
+
+/* NAVIGATION */
+
+.header {
+    position: relative;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #e8eee9;
+    box-shadow: 0 3px 15px rgba(0, 40, 20, 0.04);
+}
+
+.navbar {
+    min-height: 76px;
+    gap: 30px;
+}
+
+.logo {
+    font-size: 25px;
+    color: var(--esiba-green-dark);
+    gap: 12px;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--esiba-green);
+    border: 3px solid #d8eadd;
+    font-size: 25px;
+}
+
+.logo-accent {
+    color: var(--esiba-green);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 35px;
+    flex: 1;
+}
+
+.nav-links {
+    gap: 34px;
+}
+
+.nav-links a {
+    position: relative;
+    color: #27342d;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 27px 0;
+    transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 17px;
+    width: 0;
+    height: 3px;
+    background: var(--esiba-green);
+    transition: width 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--esiba-green);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.nav-button {
+    background: var(--esiba-green);
+    padding: 13px 21px;
+    border-radius: 10px;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.nav-button:hover {
+    background: var(--esiba-green-dark);
+    transform: translateY(-2px);
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 65px 0 55px;
+
+    background-color: var(--esiba-green-dark);
+
+    /* Image du campus à placer dans public/images/ */
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 53, 33, 0.97) 0%,
+            rgba(0, 66, 40, 0.91) 37%,
+            rgba(0, 66, 40, 0.53) 58%,
+            rgba(0, 0, 0, 0.05) 100%
+        ),
+        url("../images/campus-hero.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        180deg,
+        transparent 75%,
+        rgba(0, 45, 27, 0.2)
+    );
+}
+
+.hero-content {
+    z-index: 2;
+    color: white;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--esiba-yellow);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--esiba-yellow);
+    box-shadow: 0 0 12px rgba(244, 213, 27, 0.6);
+}
+
+.hero h1 {
+    max-width: 700px;
+    margin: 22px 0 17px;
+    color: white;
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -2.8px;
+    font-weight: 850;
+}
+
+.hero h1 span {
+    display: inline-block;
+    color: #b5e45c;
+    position: relative;
+}
+
+.hero h1 span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 90%;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--esiba-orange);
+    transform: rotate(-2deg);
+}
+
+.hero-description {
+    max-width: 550px;
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+/* RECHERCHE */
+
+.search-form {
+    width: min(660px, 100%);
+    margin-top: 27px;
+    padding: 6px 7px 6px 16px;
+    gap: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+.search-icon {
+    color: var(--esiba-green);
+    font-size: 27px;
+}
+
+.search-form input {
+    color: #26352d;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+.search-form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 21px;
+    background: var(--esiba-green);
+    border-radius: 9px;
+    white-space: nowrap;
+}
+
+.search-form button:hover {
+    background: var(--esiba-green-dark);
+}
+
+/* STATISTIQUES DU HERO */
+
+.hero-stats {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 32px;
+}
+
+.stat {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    color: var(--esiba-yellow);
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.stat strong {
+    display: block;
+    color: white;
+    font-size: 22px;
+}
+
+.stat span {
+    display: block;
+    color: rgba(255, 255, 255, 0.87);
+    font-size: 10px;
+}
+
+.stat-divider {
+    background: rgba(255, 255, 255, 0.45);
+    height: 43px;
+}
+
+.hero-ribbon {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    width: 0;
+    height: 0;
+    border-top: 90px solid transparent;
+    border-bottom: 90px solid transparent;
+}
+
+.hero-ribbon-left {
+    left: -35px;
+    bottom: -35px;
+    border-left: 70px solid var(--esiba-orange);
+    transform: rotate(-15deg);
+}
+
+.hero-ribbon-right {
+    right: -35px;
+    bottom: -30px;
+    border-right: 70px solid var(--esiba-orange);
+    transform: rotate(15deg);
+}
+
+/* TITRES DES SECTIONS */
+
+.section-padding {
+    padding: 65px 0;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: var(--esiba-green);
+    font-size: 11px;
+    letter-spacing: 1px;
+    font-weight: 800;
+}
+
+.section-heading h2,
+.categories h2,
+.about h2 {
+    color: #17231d;
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.section-heading p,
+.about p {
+    color: var(--esiba-muted);
+    font-size: 14px;
+}
+
+.text-link {
+    color: var(--esiba-green);
+}
+
+/* CARTES DES RESSOURCES */
+
+.catalogue {
+    background: #fff;
+}
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.resource-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 22px 18px;
+    border: 1px solid #e2eae4;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(15, 57, 32, 0.035);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.resource-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--esiba-green);
+    box-shadow: 0 12px 28px rgba(15, 57, 32, 0.09);
+}
+
+.featured-card {
+    border-color: var(--esiba-green);
+    box-shadow: 0 5px 18px rgba(8, 116, 67, 0.07);
+}
+
+.resource-illustration {
+    display: grid;
+    place-items: center;
+    flex: 0 0 100px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #edf6ee;
+    font-size: 47px;
+}
+
+.book-illustration {
+    background: #edf6e9;
+}
+
+.memory-illustration {
+    background: #e9f4e9;
+}
+
+.document-illustration {
+    background: #fff6df;
+}
+
+.resource-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.resource-tag {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: white;
+    background: #5ba83c;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+.resource-card h3 {
+    margin-top: 8px;
+    font-size: 21px;
+    color: #17231d;
+}
+
+.resource-card p {
+    min-height: 0;
+    margin-top: 7px;
+    color: var(--esiba-muted);
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--esiba-green);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.card-link:hover {
+    color: var(--esiba-orange);
+}
+
+/* SECTION MISSION */
+
+.categories {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg, #f1f8f2, #ffffff 50%, #f1f8f2);
+    border-top: 1px solid #edf2ed;
+    border-bottom: 1px solid #edf2ed;
+}
+
+.categories-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.mission-title {
+    padding-left: 20px;
+    border-left: 4px solid var(--esiba-green);
+}
+
+.categories h2 {
+    margin-top: 14px;
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.13;
+}
+
+.categories h2 span {
+    color: var(--esiba-green);
+}
+
+.mission-description {
+    padding-left: 35px;
+    border-left: 1px solid #cbd8ce;
+}
+
+.categories-content > .mission-description p {
+    color: #4f5d54;
+    font-size: 14px;
+    line-height: 1.85;
+}
+
+.category-button {
+    display: inline-flex;
+    margin-top: 20px;
+    padding: 13px 19px;
+    border-radius: 30px;
+    background: var(--esiba-green);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 13px rgba(8, 116, 67, 0.16);
+}
+
+.category-button:hover {
+    background: var(--esiba-green-dark);
+}
+
+/* À PROPOS */
+
+.about {
+    background: white;
+}
+
+.about-content {
+    max-width: 760px;
+    text-align: center;
+}
+
+.about h2 {
+    margin-top: 17px;
+}
+
+.about p {
+    max-width: 620px;
+    margin: 17px auto 0;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+.footer {
+    background: var(--esiba-green-dark);
+    border-top: 4px solid var(--esiba-green);
+}
+
+.footer-content {
+    min-height: 80px;
+    padding: 17px 0;
+}
+
+.footer-logo {
+    color: white;
+}
+
+.footer-logo .logo-icon {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.footer-logo .logo-accent {
+    color: var(--esiba-yellow);
+}
+
+.footer-content p,
+.copyright {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* NOTIFICATION */
+
+.login-notification[hidden] {
+    display: none !important;
+}
+
+.login-notification:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(0, 25, 15, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.login-notification-card {
+    width: min(430px, 100%);
+    padding: 35px;
+    border-radius: 18px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.login-notification-card h3 {
+    margin: 12px 0;
+    font-size: 22px;
+}
+
+.login-notification-card p {
+    margin-top: 12px;
+    color: var(--esiba-muted);
+    font-size: 13px;
+}
+
+.notification-timer {
+    margin-top: 22px;
+    color: var(--esiba-green);
+    font-size: 12px;
+}
+
+/* RESPONSIVE TABLETTES */
+
+@media (max-width: 1000px) {
+    .nav-menu {
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .catalogue-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-card {
+        max-width: 650px;
+    }
+
+    .hero {
+        background-position: 60% center;
+    }
+}
+
+/* RESPONSIVE MOBILES */
+
+@media (max-width: 760px) {
+    .navbar {
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 25px;
+        height: 2px;
+        background: var(--esiba-green-dark);
+        border-radius: 3px;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 10px;
+    }
+    .nav-menu.open{
+        display: flex;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 17px;
+    }
+
+    .nav-links a {
+        padding: 8px 0;
+        font-size: 12px;
+    }
+
+    .nav-links a::after {
+        bottom: 0;
+    }
+
+    .nav-button {
+        text-align: center;
+    }
+
+    .hero {
+        min-height: 540px;
+        padding: 65px 0 45px;
+        background-position: 65% center;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 10vw, 58px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        max-width: 470px;
+        font-size: 14px;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+        gap: 13px;
+    }
+
+    .stat {
+        flex: 1 1 27%;
+        gap: 7px;
+    }
+
+    .stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 17px;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .search-form {
+        gap: 7px;
+    }
+
+    .search-form button {
+        padding: 12px;
+        font-size: 11px;
+    }
+
+    .resource-card {
+        padding: 17px;
+    }
+
+    .resource-illustration {
+        flex-basis: 75px;
+        width: 75px;
+        height: 75px;
+        font-size: 35px;
+    }
+
+    .categories-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .mission-description {
+        padding-left: 20px;
+    }
+
+    .footer-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 570px;
+        background-position: 62% center;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-description {
+        font-size: 13px;
+    }
+
+    .search-form {
+        flex-wrap: wrap;
+        padding: 8px;
+    }
+
+    .search-form input {
+        flex: 1;
+        width: calc(100% - 55px);
+        font-size: 11px;
+    }
+
+    .search-form button {
+        width: 100%;
+    }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat {
+        flex: initial;
+    }
+
+    .stat strong {
+        font-size: 18px;
+    }
+
+    .stat span {
+        font-size: 9px;
+    }
+
+    .resource-card {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .resource-illustration {
+        flex-basis: 60px;
+        width: 60px;
+        height: 60px;
+        font-size: 29px;
+    }
+
+    .resource-card h3 {
+        font-size: 18px;
+    }
+
+    .resource-card p {
+        font-size: 11px;
+    }
+
+    .section-padding {
+        padding: 50px 0;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+/* LOGO ET IDENTITÉ ESIBATEC */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    /*border-radius: 50%;*/
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.logo-text strong {
+    color: #087443;
+    font-size: 23px;
+    font-weight: 850;
+    letter-spacing: -0.7px;
+}
+
+.logo-text small {
+    color: #66736b;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.footer-logo .logo-text strong,
+.footer-logo .logo-text small {
+    color: #ffffff;
+}

@@ -297,6 +297,39 @@
 
             </section>
 
+
+<!-- LECTEUR PDF INTÉGRÉ -->
+<div id="pdf-viewer-modal" class="pdf-viewer-modal" hidden>
+    <div class="pdf-viewer-container">
+
+        <div class="pdf-viewer-header">
+            <div>
+                <span class="section-label">ESIBATEC</span>
+                <h2 id="pdf-viewer-title">Lecture du document</h2>
+            </div>
+
+            <button
+                type="button"
+                id="close-pdf-viewer"
+                class="pdf-viewer-close"
+                aria-label="Fermer le lecteur"
+            >&times;</button>
+        </div>
+
+        <div class="pdf-viewer-toolbar">
+            <button type="button" id="pdf-zoom-out" aria-label="Zoom arrière">−</button>
+            <span id="pdf-zoom-level">100 %</span>
+            <button type="button" id="pdf-zoom-in" aria-label="Zoom avant">+</button>
+        </div>
+
+        <div id="pdf-pages" class="pdf-pages">
+            <p>Chargement du document…</p>
+        </div>
+
+    </div>
+</div>
+
+
             <!-- PIED DE PAGE -->
             <footer class="admin-footer">
                 ESIBATEC — Administration de la bibliothèque numérique.
@@ -305,8 +338,8 @@
         </main>
 
     </div>
-
     <script src="/js/administration.js" defer></script>
+    <script type="module" src="/js/pdf-viewer.js"></script>
 
 </body>
 </html>
