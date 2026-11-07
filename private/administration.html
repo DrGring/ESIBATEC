@@ -6,73 +6,134 @@
     <meta name="description" content="Administration de la bibliothèque numérique ESIBATEC.">
     <title>Administration — ESIBATEC</title>
     <link rel="stylesheet" href="/css/style.css">
-</head> 
+</head>
 
 <body class="admin-page">
 
-    <header class="header">
-        <nav class="navbar container">
+    <div class="admin-layout">
 
-            <a href="/" class="logo">
-                <span class="logo-icon">E</span>
-                <span>ESIBA<span class="logo-accent">TEC</span></span>
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar" id="admin-sidebar">
+
+            <a href="/" class="admin-brand">
+                <img src="/images/logo.jpeg" alt="Logo ESIBATEC">
+                <span>ESIBATEC</span>
             </a>
 
-            <div class="nav-links">
-                <a href="/">Accueil</a>
-                <a href="/administration" class="active">Administration</a>
-            </div>
+            <p class="sidebar-label">MENU PRINCIPAL</p>
 
-            <button id="logout-button" class="nav-button">
-                Déconnexion
-            </button>
-
-        </nav>
-    </header>
-
-    <main class="section-padding">
-        <div class="container">
-
-            <div class="admin-heading">
-                <span class="section-label">ESPACE ADMINISTRATEUR</span>
-
-                <h1>
+            <nav class="admin-navigation">
+                <a href="#dashboard" class="active">
+                    <span>▦</span>
                     Tableau de bord
-                    <span class="logo-accent">ESIBATEC</span>
-                </h1>
+                </a>
 
-                <p id="admin-welcome">
-                    Bienvenue dans votre espace de gestion documentaire.
-                </p>
+                <a href="#document-form-section">
+                    <span>▤</span>
+                    Ajouter une ressource
+                </a>
+
+                <a href="#documents-list">
+                    <span>▥</span>
+                    Documents enregistrés
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button id="logout-button" type="button">
+                    ↪ Déconnexion
+                </button>
             </div>
 
-            <!-- Statistiques -->
-            <section class="admin-stats">
+        </aside>
 
-                <article class="admin-stat-card">
-                    <span>Total des ressources</span>
-                    <strong id="total-documents">0</strong>
-                </article>
+        <!-- FOND DU MENU MOBILE -->
+        <div
+            class="admin-sidebar-overlay"
+            id="admin-sidebar-overlay"
+        ></div>
 
-                <article class="admin-stat-card">
-                    <span>Mémoires</span>
-                    <strong id="total-memoires">0</strong>
-                </article>
+        <!-- CONTENU PRINCIPAL -->
+        <main class="admin-main">
 
-                <article class="admin-stat-card">
-                    <span>Livres</span>
-                    <strong id="total-livres">0</strong>
-                </article>
+            <!-- EN-TÊTE -->
+            <header class="admin-topbar">
 
-                <article class="admin-stat-card">
-                    <span>Documents</span>
-                    <strong id="total-autres">0</strong>
-                </article>
+                <button
+                    type="button"
+                    class="admin-menu-toggle"
+                    id="admin-menu-toggle"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="admin-sidebar"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div>
+                    <p class="admin-eyebrow">ESIBA BUSINESS SCHOOL</p>
+                    <h1>Administration</h1>
+                    <p id="admin-welcome">
+                        Bienvenue dans votre espace de gestion documentaire.
+                    </p>
+                </div>
+
+                <div class="admin-avatar">A</div>
+
+            </header>
+
+            <!-- TABLEAU DE BORD -->
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="dashboard-title">
+                    <div>
+                        <h2>Vue d'ensemble</h2>
+                        <p>Gérez les ressources de votre bibliothèque numérique.</p>
+                    </div>
+                </div>
+
+                <!-- STATISTIQUES -->
+                <section class="admin-stats">
+
+                    <article class="admin-stat-card">
+                        <span class="stat-icon">▤</span>
+                        <p>Total des ressources</p>
+                        <strong id="total-documents">0</strong>
+                        <small>Ressources enregistrées</small>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <span class="stat-icon">▧</span>
+                        <p>Mémoires</p>
+                        <strong id="total-memoires">0</strong>
+                        <small>Mémoires disponibles</small>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <span class="stat-icon">▣</span>
+                        <p>Livres</p>
+                        <strong id="total-livres">0</strong>
+                        <small>Livres disponibles</small>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <span class="stat-icon">▤</span>
+                        <p>Documents</p>
+                        <strong id="total-autres">0</strong>
+                        <small>Autres ressources</small>
+                    </article>
+
+                </section>
 
             </section>
 
-            <!-- Formulaire d'ajout et de modification -->
-            <section class="admin-panel" id="document-form-section">
+            <!-- FORMULAIRE D'AJOUT ET MODIFICATION -->
+            <section
+                class="admin-panel"
+                id="document-form-section"
+            >
 
                 <div class="admin-section-heading">
                     <div>
@@ -212,8 +273,8 @@
 
             </section>
 
-            <!-- Liste des documents -->
-            <section class="admin-panel">
+            <!-- LISTE DES DOCUMENTS -->
+            <section class="admin-panel" id="documents-list">
 
                 <div class="admin-section-heading">
                     <div>
@@ -236,16 +297,17 @@
 
             </section>
 
-        </div>
-    </main>
+            <!-- PIED DE PAGE -->
+            <footer class="admin-footer">
+                ESIBATEC — Administration de la bibliothèque numérique.
+            </footer>
 
-    <footer class="footer">
-        <div class="container">
-            <p>© ESIBATEC — Administration de la bibliothèque numérique.</p>
-        </div>
-    </footer>
+        </main>
+
+    </div>
 
     <script src="/js/administration.js" defer></script>
 
 </body>
 </html>
+```

@@ -1,120 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Espace personnel documentaire ESIBATEC.">
-    <title>Mon espace — ESIBATEC</title>
+    <meta name="description" content="Consultez les mémoires, livres et documents de la bibliothèque numérique ESIBATEC.">
+    <title>Catalogue des documents — ESIBATEC</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body class="personal-space">
 
-    <header class="header">
-        <nav class="navbar container">
+    
+<header class="header catalogue-header">
+    <nav class="navbar container">
 
-            <a href="/" class="logo">
-                <span class="logo-icon">E</span>
-                <span>ESIBA<span class="logo-accent">TEC</span></span>
-            </a>
+        <a href="/" class="logo catalogue-logo">
+            <img src="/images/logo.jpeg" alt="Logo ESIBATEC">
+            <span class="logo-text">
+                <strong>ESIBATEC</strong>
+                <small>Bibliothèque numérique</small>
+            </span>
+        </a>
 
-            <div class="nav-links">
-                <a href="/" >Accueil</a>
-                <a href="/catalogue" class="active">Mon espace</a>
+        <!-- Bouton hamburger -->
+        <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-menu"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Menu de navigation -->
+        <div class="nav-menu" id="nav-menu">
+
+            <div class="nav-links catalogue-nav">
+                <a href="/">Accueil</a>
+                <a href="/catalogue" class="active">Catalogue</a>
             </div>
 
-            <button id="logout-button" class="nav-button">
-                Déconnexion
-            </button>
+            <div class="catalogue-account">
+                <span class="account-avatar" aria-hidden="true">👤</span>
+                <span class="account-name" id="user-name">...</span>
 
-        </nav>
-    </header>
+                <button id="logout-button" class="nav-button">
+                    Déconnexion
+                </button>
+            </div>
 
-    <main>
+        </div>
 
-        <!-- Présentation personnelle -->
-        <section class="personal-hero">
-            <div class="container">
+    </nav>
+</header>
 
-                <span class="section-label">MON ESPACE DOCUMENTAIRE</span>
 
-                <h1>
-                    Bienvenue,
-                    <span id="user-name">...</span>
-                </h1>
+    <main class="catalogue-page">
 
-                <p id="user-role">
-                    Chargement de votre espace personnel...
-                </p>
+        <section class="catalogue-banner">
+            <div class="container catalogue-banner-content">
 
-                <div class="personal-welcome">
-                    Retrouvez ici les ressources mises à votre disposition
-                    par ESIBATEC.
+                <div>
+                    <span class="catalogue-kicker">BIBLIOTHÈQUE NUMÉRIQUE ESIBATEC</span>
+                    <h1>Catalogue des documents</h1>
+                    <p>
+                        Recherchez et explorez notre collection académique.
+                    </p>
+                </div>
+
+                <div class="catalogue-banner-icon" aria-hidden="true">
+                    📚
                 </div>
 
             </div>
         </section>
 
-        <!-- Catégories -->
-        <section class="personal-catalogue section-padding">
+        <section class="personal-catalogue catalogue-content">
             <div class="container">
 
-                <div class="section-heading">
-                    <div>
-                        <span class="section-label">BIBLIOTHÈQUE NUMÉRIQUE</span>
-                        <h2>Explorer les ressources</h2>
-                        <p>Choisissez une catégorie pour consulter les ressources disponibles.</p>
+                <div class="catalogue-toolbar">
+
+                    <div class="catalogue-section-heading">
+                        <div>
+                            <span class="section-label">ESPACE DOCUMENTAIRE</span>
+                            <h2>Explorer les ressources</h2>
+                            <p id="user-role">Chargement de votre espace personnel...</p>
+                        </div>
                     </div>
-                </div>
 
-                <div class="document-categories">
+                    <div class="personal-search catalogue-search">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
 
-                    <button class="category-filter active" data-type="Tous">
-                        Tous
-                    </button>
+                        <input
+                            type="search"
+                            id="document-search"
+                            placeholder="Titre, auteur, mots-clés..."
+                            aria-label="Rechercher un document"
+                        >
 
-                    <button class="category-filter" data-type="Mémoire">
-                        Mémoires
-                    </button>
-
-                    <button class="category-filter" data-type="Livre">
-                        Livres
-                    </button>
-
-                    <button class="category-filter" data-type="Document">
-                        Documents
-                    </button>
+                        <button id="clear-search" type="button">
+                            Effacer
+                        </button>
+                    </div>
 
                 </div>
 
-                <!-- Recherche -->
-                <div class="personal-search">
+                <div class="catalogue-filter-panel">
 
-                    <span class="search-icon">⌕</span>
+                    <div class="document-categories">
+                        <button class="category-filter active" data-type="Tous">
+                            Tous
+                        </button>
 
-                    <input
-                        type="search"
-                        id="document-search"
-                        placeholder="Rechercher un titre, un auteur, une filière..."
-                        aria-label="Rechercher dans les ressources"
-                    >
+                        <button class="category-filter" data-type="Mémoire">
+                            Mémoires
+                        </button>
 
-                    <button id="clear-search" type="button">
-                        Effacer
-                    </button>
+                        <button class="category-filter" data-type="Livre">
+                            Livres
+                        </button>
+
+                        <button class="category-filter" data-type="Document">
+                            Documents
+                        </button>
+                    </div>
 
                 </div>
 
-                <div class="catalogue-information">
+                <div class="catalogue-results-heading">
                     <p id="documents-count">Chargement des ressources...</p>
                 </div>
 
-                <!-- Documents -->
-                <div id="documents-container" class="catalogue-grid">
-
+                <div id="documents-container" class="catalogue-grid catalogue-results">
                     <p>Chargement des documents...</p>
-
                 </div>
 
             </div>
@@ -122,14 +144,20 @@
 
     </main>
 
-    <footer class="footer">
+    <footer class="footer catalogue-footer">
         <div class="container footer-content">
+
             <a href="/" class="logo footer-logo">
-                <span class="logo-icon">E</span>
-                <span>ESIBA<span class="logo-accent">TEC</span></span>
+                <img src="/images/logo.jpeg" alt="Logo ESIBATEC">
+
+                <span class="logo-text">
+                    <strong>ESIBATEC</strong>
+                    <small>Bibliothèque numérique</small>
+                </span>
             </a>
 
             <p>Votre bibliothèque numérique universitaire.</p>
+
         </div>
     </footer>
 

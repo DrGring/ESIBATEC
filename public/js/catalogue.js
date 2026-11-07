@@ -72,8 +72,8 @@ async function chargerDocuments() {
         const rechercheInitiale = params.get("q");
 
         if (rechercheInitiale) {
-                searchInput.value = rechercheInitiale;
-        }
+            searchInput.value = rechercheInitiale;
+    }
 
         if (typesAutorises.includes(typeDemande)) {
             categorieActive = typeDemande;
@@ -88,6 +88,55 @@ async function chargerDocuments() {
         documentsContainer.textContent = error.message;
         documentsCount.textContent = "Erreur de chargement.";
     }
+}
+
+// =========================================
+// MENU HAMBURGER — CATALOGUE
+// =========================================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+if (menuToggle && navMenu) {
+
+    function fermerMenu() {
+        navMenu.classList.remove("open");
+        menuToggle.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+        const menuOuvert = navMenu.classList.toggle("open");
+
+        menuToggle.classList.toggle("active", menuOuvert);
+        menuToggle.setAttribute("aria-expanded", String(menuOuvert));
+
+        menuToggle.setAttribute(
+            "aria-label",
+            menuOuvert ? "Fermer le menu" : "Ouvrir le menu"
+        );
+    });
+
+    navMenu.querySelectorAll("a").forEach(lien => {
+        lien.addEventListener("click", fermerMenu);
+    });
+
+    document.addEventListener("click", event => {
+        if (
+            !navMenu.contains(event.target) &&
+            !menuToggle.contains(event.target)
+        ) {
+            fermerMenu();
+        }
+    });
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            fermerMenu();
+        }
+    });
 }
 
 // Mettre en évidence la catégorie active
